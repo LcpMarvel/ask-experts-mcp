@@ -1,0 +1,24 @@
+{
+  "provider": "doubao",
+  "displayName": "字节豆包 (Doubao / 火山方舟)",
+  "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+  "defaultModel": "doubao-seed-1-6-250615",
+  "expertise": {
+    "summary": "字节豆包大模型,擅长字节系开放平台、抖音/飞书/火山引擎,以及今日头条系内容生态",
+    "trigger_keywords": [
+      "抖音开放平台(用户授权、视频管理、直播 API、抖音小程序)",
+      "飞书开放平台(机器人、消息卡片、多维表格 Bitable、审批、日历、云文档)",
+      "飞书企业自建应用 / 商店应用 / 套件",
+      "火山引擎产品接入(VeFaaS、VePFS、VeRTC、内容审核、视频点播、CDN)",
+      "火山方舟(Ark)模型推理与微调平台",
+      "字节小游戏 / 字节小程序(抖音、头条、西瓜)",
+      "今日头条系开放平台 / 巨量引擎广告投放接口"
+    ],
+    "avoid_keywords": [
+      "通用编程问题(算法、数据结构、设计模式)",
+      "微信生态 / 腾讯系产品(那是 ask_hunyuan)",
+      "阿里系产品(那是 ask_qwen)",
+      "海外服务和 SDK"
+    ]
+  }
+}

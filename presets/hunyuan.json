@@ -1,0 +1,22 @@
+{
+  "provider": "hunyuan",
+  "displayName": "腾讯混元",
+  "baseURL": "https://api.hunyuan.cloud.tencent.com/v1",
+  "defaultModel": "hunyuan-turbos-latest",
+  "expertise": {
+    "summary": "腾讯混元大模型,擅长微信生态(小程序、公众号、企业微信、视频号)、腾讯云产品和 QQ 系开放平台",
+    "trigger_keywords": [
+      "微信小程序(wx.* API、组件、生命周期、登录、支付、订阅消息、云开发、unionid)",
+      "微信公众号开发(JS-SDK、消息推送、菜单、模板消息、网页授权)",
+      "企业微信(自建应用、第三方应用、群机器人、客户联系)",
+      "微信视频号 / 小商店",
+      "腾讯云产品接入(COS、SCF、CLS、即时通信 IM、TRTC、CDN、CKafka)",
+      "QQ 互联、QQ 小程序、QQ 开放平台 SDK"
+    ],
+    "avoid_keywords": [
+      "通用编程问题(算法、数据结构、设计模式)",
+      "非腾讯系国内厂商产品(阿里/字节/华为)",
+      "海外服务和 SDK"
+    ]
+  }
+}

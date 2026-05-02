@@ -1,0 +1,51 @@
+{
+  "name": "ask-experts-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that routes domain-specific questions to expert LLMs (Hunyuan, Qwen, etc.) via OpenAI-compatible APIs",
+  "type": "module",
+  "bin": {
+    "ask-experts-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "presets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "gen:presets": "tsx scripts/gen-presets.ts",
+    "build": "npm run gen:presets && tsup",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "llm",
+    "hunyuan",
+    "qwen",
+    "doubao"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "openai": "^4.77.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "nock": "^14.0.14",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

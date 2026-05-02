@@ -1,0 +1,21 @@
+{
+  "provider": "zhipu",
+  "displayName": "智谱 GLM",
+  "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+  "defaultModel": "glm-4.6",
+  "expertise": {
+    "summary": "智谱 GLM 系列,擅长中文政企/合规领域、信通院规范、A 股财报与中文金融披露格式、清华系学术语境",
+    "trigger_keywords": [
+      "国内 ICP 备案、等保测评、信通院评测、信创替代选型",
+      "政府/央企信息化项目(政务云、电子政务外网、统一身份认证)",
+      "中文金融研报 / A 股 / 新三板披露格式 / 港股通规则",
+      "中文学术写作规范、引用格式、CCF 推荐期刊",
+      "智谱开放平台 API(GLM-4.6 / CogView / 知识库 RAG / Agent 调度)"
+    ],
+    "avoid_keywords": [
+      "通用编程问题",
+      "微信 / 阿里 / 字节生态",
+      "海外服务和 SDK"
+    ]
+  }
+}

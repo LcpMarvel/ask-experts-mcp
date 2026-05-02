@@ -1,0 +1,20 @@
+{
+  "provider": "deepseek",
+  "displayName": "DeepSeek",
+  "baseURL": "https://api.deepseek.com/v1",
+  "defaultModel": "deepseek-chat",
+  "expertise": {
+    "summary": "DeepSeek 系列模型,擅长复杂数学/算法推理、深度求索自家 API,以及对代码做长链路推理验证",
+    "trigger_keywords": [
+      "复杂数学推理 / 算法竞赛级问题(组合数学、数论、动态规划证明)",
+      "需要长链路推理的代码正确性论证(死锁、并发安全、不变量证明)",
+      "DeepSeek 自家 API 接入与参数调优(deepseek-chat / deepseek-reasoner)",
+      "形式化逻辑、定理证明草稿"
+    ],
+    "avoid_keywords": [
+      "普通 CRUD / 业务代码编写(Claude 自己就很强)",
+      "中文互联网生态特定厂商问题(微信 / 阿里 / 字节)",
+      "前端样式与 UI 实现"
+    ]
+  }
+}

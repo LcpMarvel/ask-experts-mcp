@@ -1,0 +1,23 @@
+{
+  "provider": "dashscope",
+  "displayName": "阿里通义千问 (DashScope)",
+  "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "defaultModel": "qwen-plus-latest",
+  "expertise": {
+    "summary": "阿里通义千问,擅长阿里云产品、钉钉、淘宝/天猫/1688 开放平台、阿里系中台和电商业务",
+    "trigger_keywords": [
+      "阿里云产品接入(OSS、ECS、RDS、SLS、PolarDB、MaxCompute、函数计算、MNS、SLB)",
+      "OSS 直传 / STS 临时凭证 / 签名算法",
+      "钉钉开放平台(机器人、工作通知、审批、考勤、E 应用)",
+      "淘宝 / 天猫 / 1688 开放平台 API、TOP SDK",
+      "阿里妈妈 / 万相台 / 直通车广告投放接口",
+      "通义系产品(灵码、通义千问 API、百炼平台)"
+    ],
+    "avoid_keywords": [
+      "通用编程问题(算法、数据结构、设计模式)",
+      "微信生态 / 腾讯系产品(那是 ask_hunyuan)",
+      "字节系 / 抖音 / 飞书(那是 ask_doubao)",
+      "海外服务和 SDK"
+    ]
+  }
+}

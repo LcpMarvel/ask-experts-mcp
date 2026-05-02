@@ -1,0 +1,21 @@
+{
+  "provider": "moonshot",
+  "displayName": "月之暗面 Kimi",
+  "baseURL": "https://api.moonshot.cn/v1",
+  "defaultModel": "kimi-latest",
+  "expertise": {
+    "summary": "月之暗面 Kimi,擅长长文本理解(数十万 tokens 上下文)、PDF / 长文档分析、网页内容提取与总结",
+    "trigger_keywords": [
+      "长文档摘要 / 多文件交叉分析(>50K tokens 文本)",
+      "PDF / Word / PPT 内容提取与结构化",
+      "网页正文抓取与去噪、长链接内容理解",
+      "长篇研报 / 法律合同条款抽取与对比",
+      "Kimi 开放平台 API(文件上传、context caching、Agent)"
+    ],
+    "avoid_keywords": [
+      "短问答 / 普通编程问题(没必要走长上下文模型,慢且贵)",
+      "实时性强的查询(模型本身不联网)",
+      "中文互联网厂商生态问题"
+    ]
+  }
+}
