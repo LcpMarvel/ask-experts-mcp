@@ -1,6 +1,6 @@
 import type { Expert, ResolvedExpertise } from "../config/schema.js";
 import { resolveExpertise } from "../config/merge.js";
-import { PRESETS } from "../config/presets.generated.js";
+import { getPreset } from "../config/presets.js";
 import { log } from "../utils/logger.js";
 
 const MAX_DESCRIPTION_CHARS = 1000;
@@ -18,19 +18,13 @@ export interface BuiltTool {
 }
 
 export function providerDisplayName(provider: string): string {
-  const preset = (PRESETS as unknown as Record<string, { displayName?: string } | undefined>)[
-    provider
-  ];
-  return preset?.displayName ?? provider;
+  return getPreset(provider)?.displayName ?? provider;
 }
 
 function headerPrefix(expert: Expert): string {
-  const preset = (PRESETS as unknown as Record<string, { displayName?: string } | undefined>)[
-    expert.provider
-  ];
-  if (preset?.displayName) return preset.displayName;
-  // For custom providers, skip the provider name (it would render as "custom").
-  return "专家";
+  // For providers with no preset (e.g. "custom"), fall back to "专家"
+  // since rendering "向 custom 咨询" reads poorly.
+  return getPreset(expert.provider)?.displayName ?? "专家";
 }
 
 const INPUT_SCHEMA = {

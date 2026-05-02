@@ -1,4 +1,4 @@
-import { appendFileSync, mkdirSync, statSync, renameSync, existsSync } from "node:fs";
+import { appendFileSync, mkdirSync, statSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -23,23 +23,21 @@ export function disableFileLogging(): void {
 }
 
 function rotateIfNeeded(): void {
+  let size: number;
   try {
-    if (!existsSync(LOG_FILE)) return;
-    const size = statSync(LOG_FILE).size;
-    if (size < MAX_BYTES) return;
-    for (let i = MAX_FILES - 1; i >= 1; i--) {
-      const src = i === 1 ? LOG_FILE : `${LOG_FILE}.${i - 1}`;
-      const dst = `${LOG_FILE}.${i}`;
-      if (existsSync(src)) {
-        try {
-          renameSync(src, dst);
-        } catch {
-          // ignore
-        }
-      }
-    }
+    size = statSync(LOG_FILE).size;
   } catch {
-    // best effort
+    return; // file doesn't exist yet, nothing to rotate
+  }
+  if (size < MAX_BYTES) return;
+  for (let i = MAX_FILES - 1; i >= 1; i--) {
+    const src = i === 1 ? LOG_FILE : `${LOG_FILE}.${i - 1}`;
+    const dst = `${LOG_FILE}.${i}`;
+    try {
+      renameSync(src, dst);
+    } catch {
+      // source may not exist; rotation is best-effort
+    }
   }
 }
 

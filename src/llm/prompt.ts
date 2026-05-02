@@ -1,12 +1,13 @@
 import type { ResolvedExpertise } from "../config/schema.js";
 
-const LANG_DIRECTIVES: Record<string, string> = {
+export const RESPONSE_LANGUAGES = ["zh", "en", "auto"] as const;
+export type ResponseLanguage = (typeof RESPONSE_LANGUAGES)[number];
+
+const LANG_DIRECTIVES: Record<ResponseLanguage, string> = {
   zh: "5. 用中文回答,代码注释也用中文",
   en: "5. Answer in English, including code comments",
   auto: "5. 用与用户提问相同的语言回答",
 };
-
-export type ResponseLanguage = "zh" | "en" | "auto";
 
 const TEMPLATE = (
   summary: string,
@@ -29,7 +30,7 @@ export function buildSystemPrompt(
   // (the user takes full responsibility for language control).
   if (expertise.system_prompt) return expertise.system_prompt;
 
-  const langDirective = LANG_DIRECTIVES[language] ?? LANG_DIRECTIVES.zh;
+  const langDirective = LANG_DIRECTIVES[language];
   const appendBlock = expertise.system_prompt_append?.trim() ?? "";
   return TEMPLATE(expertise.summary, langDirective, appendBlock);
 }

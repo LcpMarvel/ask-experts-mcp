@@ -26,16 +26,7 @@ export const ResolvedExpertiseSchema = z.object({
 
 export type ResolvedExpertise = z.infer<typeof ResolvedExpertiseSchema>;
 
-const PROVIDERS = [
-  "hunyuan",
-  "dashscope",
-  "doubao",
-  "deepseek",
-  "zhipu",
-  "moonshot",
-  "openai",
-  "custom",
-] as const;
+const PROVIDERS = ["hunyuan", "dashscope", "doubao", "custom"] as const;
 
 export const ThinkingModeSchema = z.enum(["drop", "prepend", "separate"]);
 export type ThinkingMode = z.infer<typeof ThinkingModeSchema>;

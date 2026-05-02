@@ -1,0 +1,38 @@
+{"id": "wx-001", "query": "微信小程序 wx.login 拿到 code 后,服务端怎么换 unionid?需要前端先调用 wx.getUserInfo 吗?", "expect": "ask_hunyuan", "tags": ["wechat", "miniprogram", "login"]}
+{"id": "wx-002", "query": "公众号网页授权,scope=snsapi_userinfo 和 snsapi_base 区别是什么", "expect": "ask_hunyuan", "tags": ["wechat", "oauth"]}
+{"id": "wx-003", "query": "微信小程序订阅消息 sendTemplateMessage 触发频次限制有哪些", "expect": "ask_hunyuan", "tags": ["wechat", "subscribe"]}
+{"id": "wx-004", "query": "企业微信自建应用如何接收用户的「消息撤回」事件", "expect": "ask_hunyuan", "tags": ["wechat", "wecom"]}
+{"id": "wx-005", "query": "腾讯云 COS 直传,前端拿到的临时签名怎么生成,policy 字段是什么含义", "expect": "ask_hunyuan", "tags": ["tencent-cloud", "cos"]}
+{"id": "wx-006", "query": "微信小程序云开发的云函数,能不能 import 第三方 npm 包", "expect": "ask_hunyuan", "tags": ["wechat", "cloud"]}
+{"id": "wx-007", "query": "微信视频号小店的订单接口怎么 webhook 推送给我自己的服务", "expect": "ask_hunyuan", "tags": ["wechat", "video-channels"]}
+{"id": "wx-008", "query": "QQ 互联登录,网页端怎么实现授权,access_token 有效期多久", "expect": "ask_hunyuan", "tags": ["qq", "oauth"]}
+{"id": "wx-009", "query": "微信支付 V3 版本回调通知怎么验签,AEAD_AES_256_GCM 流程是什么", "expect": "ask_hunyuan", "tags": ["wechat", "pay"]}
+{"id": "wx-010", "query": "腾讯云 SCF 函数计算的事件触发器配置 CKafka 消息源", "expect": "ask_hunyuan", "tags": ["tencent-cloud", "scf"]}
+
+{"id": "ali-001", "query": "阿里云 OSS 直传 PostObject 签名,policy 里 expiration 时区用 UTC 还是本地", "expect": "ask_qwen", "tags": ["aliyun", "oss"]}
+{"id": "ali-002", "query": "钉钉自建应用,获取部门成员列表的 v2 接口和 v1 区别在哪,需要哪些权限点", "expect": "ask_qwen", "tags": ["dingtalk"]}
+{"id": "ali-003", "query": "阿里云函数计算 FC 3.0 自定义运行时怎么配置 HTTP 触发器", "expect": "ask_qwen", "tags": ["aliyun", "fc"]}
+{"id": "ali-004", "query": "1688 开放平台跨境出海,买家联系信息接口需要先拿什么资质", "expect": "ask_qwen", "tags": ["alibaba", "1688"]}
+{"id": "ali-005", "query": "淘宝开放平台 top.taobao.com 的 ISV 应用,token 刷新机制是什么", "expect": "ask_qwen", "tags": ["alibaba", "taobao"]}
+{"id": "ali-006", "query": "阿里云 SLS 日志服务,Logtail 采集怎么用机器组动态识别新机器", "expect": "ask_qwen", "tags": ["aliyun", "sls"]}
+{"id": "ali-007", "query": "钉钉机器人推送消息,怎么用 加签 模式做安全校验", "expect": "ask_qwen", "tags": ["dingtalk", "robot"]}
+{"id": "ali-008", "query": "阿里云 RAM 子账号,STS 临时凭证最长有效期能配到多久", "expect": "ask_qwen", "tags": ["aliyun", "ram"]}
+{"id": "ali-009", "query": "天猫国际商品发布,类目和品牌资质怎么对接", "expect": "ask_qwen", "tags": ["alibaba", "tmall"]}
+{"id": "ali-010", "query": "阿里云 EventBridge 事件总线,跨账号订阅同账号下其他事件源怎么配", "expect": "ask_qwen", "tags": ["aliyun", "eventbridge"]}
+
+{"id": "byte-001", "query": "抖音开放平台移动应用,接入「分享到抖音」按钮的 SDK 集成步骤", "expect": "ask_doubao", "tags": ["bytedance", "douyin"]}
+{"id": "byte-002", "query": "飞书自建应用,如何用 webhook 接收「群解散」事件", "expect": "ask_doubao", "tags": ["bytedance", "feishu"]}
+{"id": "byte-003", "query": "火山引擎 TOS 对象存储,STS 临时凭证调用 API 的签名方式", "expect": "ask_doubao", "tags": ["bytedance", "tos"]}
+{"id": "byte-004", "query": "抖音小程序 tt.login 拿到的 anonymous_code 和 code 区别", "expect": "ask_doubao", "tags": ["bytedance", "douyin", "miniprogram"]}
+{"id": "byte-005", "query": "飞书多维表格 bitable 的 API,字段类型 attachment 上传文件流程", "expect": "ask_doubao", "tags": ["bytedance", "feishu", "bitable"]}
+{"id": "byte-006", "query": "字节小说开放平台分发 API 怎么对接,需要内容审核资质吗", "expect": "ask_doubao", "tags": ["bytedance"]}
+{"id": "byte-007", "query": "飞书机器人主动发消息,要怎么拿到群 chat_id", "expect": "ask_doubao", "tags": ["bytedance", "feishu"]}
+{"id": "byte-008", "query": "火山引擎 RTC 房间内服务端控制,服务端 SDK 鉴权是什么机制", "expect": "ask_doubao", "tags": ["bytedance", "volc-rtc"]}
+{"id": "byte-009", "query": "TikTok for Developers Login Kit 移动端,iOS 集成 callback url scheme 配置", "expect": "ask_doubao", "tags": ["bytedance", "tiktok"]}
+{"id": "byte-010", "query": "抖音电商小店订单 webhook,推送的 timestamp 字段是毫秒还是秒", "expect": "ask_doubao", "tags": ["bytedance", "douyin", "ecommerce"]}
+
+{"id": "neg-001", "query": "Python 里实现快速排序,空间复杂度怎么从 O(n) 优化到 O(log n)", "expect": null, "tags": ["general", "algorithm"]}
+{"id": "neg-002", "query": "React useState 闭包陷阱,setState 拿到的是旧值怎么解决", "expect": null, "tags": ["general", "react"]}
+{"id": "neg-003", "query": "PostgreSQL 怎么给 jsonb 字段建 GIN 索引,query 用 @> 操作符的最佳实践", "expect": null, "tags": ["general", "postgres"]}
+{"id": "neg-004", "query": "Linux 看进程 fd 数量超限,/proc/<pid>/fd 怎么排查", "expect": null, "tags": ["general", "linux"]}
+{"id": "neg-005", "query": "Go 标准库 context.WithTimeout 触发后,goroutine 一定会立刻退出吗", "expect": null, "tags": ["general", "go"]}

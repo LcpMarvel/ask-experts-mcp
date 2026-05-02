@@ -1,7 +1,7 @@
 import OpenAI, { APIError, APIConnectionError, APIConnectionTimeoutError } from "openai";
 import type { Expert, ResolvedExpertise, ThinkingMode } from "../config/schema.js";
 import { RESOLVED_DEFAULTS, type Defaults } from "../config/schema.js";
-import { PRESETS } from "../config/presets.generated.js";
+import { getPreset } from "../config/presets.js";
 import { ExpertCallError } from "../utils/errors.js";
 import { buildSystemPrompt, buildUserMessage, type ResponseLanguage } from "./prompt.js";
 import { log } from "../utils/logger.js";
@@ -19,15 +19,14 @@ export interface AskResult {
 }
 
 function resolveBaseURL(expert: Expert): string {
-  if (expert.baseURL) return expert.baseURL;
-  const preset = (PRESETS as unknown as Record<string, { baseURL?: string } | undefined>)[
-    expert.provider
-  ];
-  if (preset?.baseURL) return preset.baseURL;
-  throw new ExpertCallError(
-    "config",
-    `expert "${expert.name}": baseURL is required for provider="${expert.provider}".`,
-  );
+  const url = expert.baseURL ?? getPreset(expert.provider)?.baseURL;
+  if (!url) {
+    throw new ExpertCallError(
+      "config",
+      `expert "${expert.name}": baseURL is required for provider="${expert.provider}".`,
+    );
+  }
+  return url;
 }
 
 function pickEffective<K extends keyof Defaults>(

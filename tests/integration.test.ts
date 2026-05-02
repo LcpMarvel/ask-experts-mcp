@@ -235,20 +235,20 @@ describe("callExpert — thinking modes", () => {
 
 describe("callExpert — preset baseURL fallback", () => {
   it("uses preset baseURL when expert has no explicit baseURL", async () => {
-    nock("https://api.deepseek.com")
-      .post("/v1/chat/completions")
-      .reply(200, okResponse("ds-answer"));
+    nock("https://ark.cn-beijing.volces.com")
+      .post("/api/v3/chat/completions")
+      .reply(200, okResponse("doubao-answer"));
 
     const r = await callExpert(
       {
-        name: "ds",
-        provider: "deepseek",
+        name: "doubao",
+        provider: "doubao",
         apiKey: "sk-test",
-        model: "deepseek-chat",
+        model: "doubao-seed-1-6-250615",
       },
       expertise,
       { question: "Q" },
     );
-    expect(r.text).toBe("ds-answer");
+    expect(r.text).toBe("doubao-answer");
   });
 });

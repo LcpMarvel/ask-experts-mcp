@@ -1,5 +1,5 @@
 import type { Config, Defaults, Expert, ExpertiseInput, ResolvedExpertise } from "./schema.js";
-import { PRESETS } from "./presets.generated.js";
+import { getPreset } from "./presets.js";
 import { ConfigError } from "../utils/errors.js";
 
 /**
@@ -53,20 +53,8 @@ function mergeExpertOverride(base: Expert, override: Expert): Expert {
  */
 export function resolveExpertise(expert: Expert): ResolvedExpertise {
   const userExp: ExpertiseInput = expert.expertise ?? {};
-  const preset = (PRESETS as unknown as Record<
-    string,
-    { expertise: Partial<ResolvedExpertise> } | undefined
-  >)[expert.provider];
-
-  let base: Partial<ResolvedExpertise>;
-  if (userExp.override) {
-    base = {};
-  } else {
-    base = preset?.expertise ?? {};
-    if (expert.provider === "custom" && !preset) {
-      base = {};
-    }
-  }
+  const preset = getPreset(expert.provider);
+  const base: Partial<ResolvedExpertise> = userExp.override ? {} : preset?.expertise ?? {};
 
   const summary = pickAppend(userExp.summary, userExp.summary_append, base.summary);
   const triggerKeywords = pickAppendList(

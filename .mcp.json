@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ask-experts": {
+      "command": "node",
+      "args": ["./dist/index.js"],
+      "env": {
+        "HUNYUAN_API_KEY": "${HUNYUAN_API_KEY}",
+        "DASHSCOPE_API_KEY": "${DASHSCOPE_API_KEY}",
+        "DOUBAO_API_KEY": "${DOUBAO_API_KEY}"
+      }
+    }
+  }
+}

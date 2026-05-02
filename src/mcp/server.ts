@@ -4,9 +4,10 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { Config, Defaults, Expert } from "../config/schema.js";
+import type { Config, Expert } from "../config/schema.js";
 import { buildTool, type BuiltTool } from "./tool-builder.js";
 import { callExpert } from "../llm/client.js";
+import { RESPONSE_LANGUAGES, type ResponseLanguage } from "../llm/prompt.js";
 import { ExpertCallError } from "../utils/errors.js";
 import { log, maskKey } from "../utils/logger.js";
 
@@ -50,13 +51,15 @@ export async function startServer(opts: BuildServerOptions): Promise<void> {
     { capabilities: { tools: {} } },
   );
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({
+  // Hoisted: tool list is immutable for the server's lifetime; build once.
+  const listToolsResponse = {
     tools: tools.map((t) => ({
       name: t.name,
       description: t.description,
       inputSchema: t.inputSchema,
     })),
-  }));
+  };
+  server.setRequestHandler(ListToolsRequestSchema, async () => listToolsResponse);
 
   server.setRequestHandler(CallToolRequestSchema, async (req) => {
     const { name, arguments: rawArgs } = req.params;
@@ -94,9 +97,8 @@ export async function startServer(opts: BuildServerOptions): Promise<void> {
   log.info("MCP server connected over stdio.");
 }
 
-function parseLanguage(v: unknown): "zh" | "en" | "auto" {
-  if (v === "en" || v === "auto" || v === "zh") return v;
-  return "zh";
+function parseLanguage(v: unknown): ResponseLanguage {
+  return RESPONSE_LANGUAGES.includes(v as ResponseLanguage) ? (v as ResponseLanguage) : "zh";
 }
 
 function errorResult(text: string) {

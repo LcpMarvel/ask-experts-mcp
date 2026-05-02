@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { ConfigSchema, type Config, type Expert } from "./schema.js";
@@ -40,8 +40,12 @@ function readJsonFile(path: string): Config {
 }
 
 function loadLayer(path: string): Config | null {
-  if (!existsSync(path)) return null;
-  return readJsonFile(path);
+  try {
+    return readJsonFile(path);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
 }
 
 function globalConfigPath(): string {
@@ -105,10 +109,14 @@ export function loadConfig(opts: LoadOptions = {}): LoadedConfig {
 
   if (opts.configPath) {
     const path = resolve(opts.configPath);
-    if (!existsSync(path)) {
-      throw new ConfigError(`--config path does not exist: ${path}`);
+    try {
+      merged = readJsonFile(path);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") {
+        throw new ConfigError(`--config path does not exist: ${path}`);
+      }
+      throw e;
     }
-    merged = readJsonFile(path);
     log.info(`loaded config from ${path} (--config; default sources ignored)`);
   } else {
     const globalCfg = loadLayer(globalConfigPath());

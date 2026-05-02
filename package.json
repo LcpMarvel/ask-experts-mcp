@@ -11,6 +11,7 @@
     "dist",
     "presets",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -19,6 +20,7 @@
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "eval:routing": "tsx tests/routing/run.ts",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },

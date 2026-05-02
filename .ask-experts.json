@@ -1,0 +1,28 @@
+{
+  "experts": [
+    {
+      "name": "hunyuan",
+      "provider": "hunyuan",
+      "apiKey": "${HUNYUAN_API_KEY}",
+      "model": "hunyuan-turbos-latest"
+    },
+    {
+      "name": "qwen",
+      "provider": "dashscope",
+      "apiKey": "${DASHSCOPE_API_KEY}",
+      "model": "qwen-plus-latest"
+    },
+    {
+      "name": "doubao",
+      "provider": "doubao",
+      "apiKey": "${DOUBAO_API_KEY}",
+      "model": "doubao-seed-1-6-250615"
+    }
+  ],
+  "defaults": {
+    "timeout_ms": 60000,
+    "max_tokens": 2048,
+    "temperature": 0.3,
+    "log_level": "info"
+  }
+}
