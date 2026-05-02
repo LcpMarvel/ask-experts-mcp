@@ -5,8 +5,29 @@ import { ConfigSchema, type Config, type Expert } from "./schema.js";
 import { ConfigError } from "../utils/errors.js";
 import { log, maskKey } from "../utils/logger.js";
 import { mergeConfigs } from "./merge.js";
+import { getPreset } from "./presets.js";
 
 const ENV_PLACEHOLDER = /^\$\{([A-Z_][A-Z0-9_]*)\}$/;
+
+/**
+ * Zero-config fallback: each preset can be auto-enabled if its API key is
+ * exposed via env. First env name in the list is the canonical one shown in
+ * docs; later names are accepted aliases.
+ */
+const ENV_ONLY_PRESETS: ReadonlyArray<{
+  expertName: string;
+  provider: "hunyuan" | "dashscope" | "doubao";
+  envVars: readonly string[];
+}> = [
+  { expertName: "hunyuan", provider: "hunyuan", envVars: ["HUNYUAN_API_KEY"] },
+  { expertName: "qwen", provider: "dashscope", envVars: ["DASHSCOPE_API_KEY", "QWEN_API_KEY"] },
+  { expertName: "doubao", provider: "doubao", envVars: ["DOUBAO_API_KEY", "ARK_API_KEY"] },
+];
+
+/** Canonical env var names for each preset, joined for error messages. */
+function envOnlyHint(): string {
+  return ENV_ONLY_PRESETS.map((p) => p.envVars[0]).join(", ");
+}
 
 export interface LoadOptions {
   /** Explicit --config path. When set, default global+project sources are ignored. */
@@ -103,6 +124,31 @@ function checkUniqueNames(config: Config): void {
   }
 }
 
+/**
+ * Build a Config from environment variables alone, using internal presets.
+ * For each preset, picks the first env var that is set and non-empty.
+ * Returns null when no env var is set (caller decides what error to throw).
+ */
+function buildEnvOnlyConfig(): { config: Config; envSources: string[] } | null {
+  const experts: Expert[] = [];
+  const envSources: string[] = [];
+  for (const entry of ENV_ONLY_PRESETS) {
+    const matched = entry.envVars.find((v) => process.env[v]);
+    if (!matched) continue;
+    const preset = getPreset(entry.provider);
+    if (!preset) continue;
+    experts.push({
+      name: entry.expertName,
+      provider: entry.provider,
+      apiKey: process.env[matched]!,
+      model: preset.defaultModel,
+    });
+    envSources.push(`${entry.expertName} <- ${matched}`);
+  }
+  if (experts.length === 0) return null;
+  return { config: { experts }, envSources };
+}
+
 export function loadConfig(opts: LoadOptions = {}): LoadedConfig {
   const cwd = opts.cwd ?? process.cwd();
   let merged: Config;
@@ -122,11 +168,20 @@ export function loadConfig(opts: LoadOptions = {}): LoadedConfig {
     const globalCfg = loadLayer(globalConfigPath());
     const projectCfg = loadLayer(projectConfigPath(cwd));
     if (!globalCfg && !projectCfg) {
+      const envOnly = buildEnvOnlyConfig();
+      if (envOnly) {
+        log.info(
+          `no config file found; running in env-only mode: ${envOnly.envSources.join(", ")}`,
+        );
+        checkUniqueNames(envOnly.config);
+        return { config: envOnly.config, disabledByMissingEnv: [] };
+      }
       throw new ConfigError(
         `No config found. Looked in:\n` +
           `  - ${globalConfigPath()}\n` +
           `  - ${projectConfigPath(cwd)}\n` +
-          `Create one of these files, or pass --config <path>.`,
+          `Create one of these files, pass --config <path>, ` +
+          `or set one of these env vars to use a built-in preset: ${envOnlyHint()}.`,
       );
     }
     merged = mergeConfigs(globalCfg, projectCfg);

@@ -20,28 +20,27 @@
 
 要求 Node.js ≥ 18。
 
-### 1. 写配置(以混元为例)
+### 路径 A:零配置(推荐)
+
+只要在 MCP 客户端的 `env` 里塞 API Key,**不需要写任何 JSON 配置文件**。`ask-experts-mcp` 会扫描以下环境变量,匹配到哪家就启用哪家(用 preset 默认 model 和领域描述):
+
+| env 变量 | 启用的 expert | 工具名 |
+|---|---|---|
+| `HUNYUAN_API_KEY` | 腾讯混元 | `ask_hunyuan` |
+| `DASHSCOPE_API_KEY`(或 `QWEN_API_KEY`) | 阿里通义千问 | `ask_qwen` |
+| `DOUBAO_API_KEY`(或 `ARK_API_KEY`) | 字节豆包 | `ask_doubao` |
+
+Claude Code 一行命令搞定:
 
 ```bash
-mkdir -p ~/.config/ask-experts && cat > ~/.config/ask-experts/config.json <<'EOF'
-{
-  "experts": [
-    {
-      "name": "hunyuan",
-      "provider": "hunyuan",
-      "apiKey": "${HUNYUAN_API_KEY}",
-      "model": "hunyuan-turbos-latest"
-    }
-  ]
-}
-EOF
-
-export HUNYUAN_API_KEY=sk-xxx
+claude mcp add ask-experts \
+  -e HUNYUAN_API_KEY=$HUNYUAN_API_KEY \
+  -e DASHSCOPE_API_KEY=$DASHSCOPE_API_KEY \
+  -e DOUBAO_API_KEY=$DOUBAO_API_KEY \
+  -- npx -y ask-experts-mcp
 ```
 
-### 2. 注册到 MCP 客户端
-
-绝大多数 MCP 客户端都支持以下格式的 `mcpServers` 配置(项目级或全局,具体路径见客户端文档):
+或者写到 `mcpServers` 配置里(各客户端通用格式):
 
 ```json
 {
@@ -50,7 +49,9 @@ export HUNYUAN_API_KEY=sk-xxx
       "command": "npx",
       "args": ["-y", "ask-experts-mcp"],
       "env": {
-        "HUNYUAN_API_KEY": "sk-xxx"
+        "HUNYUAN_API_KEY": "sk-xxx",
+        "DASHSCOPE_API_KEY": "sk-yyy",
+        "DOUBAO_API_KEY": "sk-zzz"
       }
     }
   }
@@ -65,24 +66,35 @@ export HUNYUAN_API_KEY=sk-xxx
 | Zed | `~/.config/zed/settings.json` 内 `context_servers` 字段 |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 
-Claude Code 也可以走命令行:
+验证:
 
 ```bash
-claude mcp add ask-experts -e HUNYUAN_API_KEY=$HUNYUAN_API_KEY -- npx -y ask-experts-mcp
-```
-
-### 3. 验证
-
-```bash
-ask-experts-mcp check    # 逐个 expert 发一个 ping,报告 OK / FAIL + 延迟
-ask-experts-mcp list     # 打印每个工具最终生效的 description
+HUNYUAN_API_KEY=sk-xxx npx -y ask-experts-mcp check    # 给每个 expert 发 ping
+HUNYUAN_API_KEY=sk-xxx npx -y ask-experts-mcp list     # 打印实际生效的工具描述
 ```
 
 然后在客户端里说:"帮我实现微信小程序登录,要拿到 unionid"——调用方模型会自己挑出 `ask_hunyuan` 来调用。
 
-> 客户端不会自动把 shell 环境变量传给 MCP server 时,把 API Key 显式列在 `env` 块里。
-> 不想 npm 全局安装也行——`command/args` 改成 `node /absolute/path/to/dist/index.js`。
 > 调用方模型必须支持 tool use(function calling)。
+
+### 路径 B:JSON 配置(需要自定义 model / 领域描述 / 自有 endpoint 时)
+
+把下面文件写到 `~/.config/ask-experts/config.json`(全局)或项目目录下的 `.ask-experts.json`(项目级):
+
+```json
+{
+  "experts": [
+    {
+      "name": "hunyuan",
+      "provider": "hunyuan",
+      "apiKey": "${HUNYUAN_API_KEY}",
+      "model": "hunyuan-turbos-latest"
+    }
+  ]
+}
+```
+
+零配置和 JSON 配置可以混用——找到任意 JSON 文件后就走 JSON 路径,env-only 仅在两个文件都不存在时兜底。
 
 ---
 

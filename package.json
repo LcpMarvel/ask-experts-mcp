@@ -1,6 +1,6 @@
 {
   "name": "ask-experts-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server that routes domain-specific questions to expert LLMs (Hunyuan, Qwen, etc.) via OpenAI-compatible APIs",
   "type": "module",
   "bin": {
